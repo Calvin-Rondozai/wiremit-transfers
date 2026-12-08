@@ -42,9 +42,33 @@ def check_input(data):
     return None
 
 
+# ---- web page ----
+
+
 @app.get("/")
 def home():
-    return "Wiremit transfers service is running"
+    return app.send_static_file("index.html")
+
+
+# these two fill the dropdowns on the page
+
+
+@app.get("/customers")
+def list_customers():
+    with get_connection() as conn:
+        return conn.execute("SELECT id, name FROM customers ORDER BY name").fetchall()
+
+
+@app.get("/customers/<int:customer_id>/recipients")
+def list_recipients(customer_id):
+    with get_connection() as conn:
+        return conn.execute(
+            "SELECT id, name FROM recipients WHERE customer_id = %s ORDER BY name",
+            (customer_id,),
+        ).fetchall()
+
+
+# ---- API ----
 
 
 @app.get("/health")

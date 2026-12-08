@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiremit transfers</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <img src="/static/logo.png" alt="Wiremit">
+    <nav>
+      <button type="button" data-page="send-page" class="active">Send money</button>
+      <button type="button" data-page="history-page">History</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Send money <span>in seconds.</span></h1>
+
+    <div class="panel">
+      <label>Send from <select id="customer" class="box"></select></label>
+      <p id="message" role="status"></p>
+
+      <section id="send-page">
+        <form id="form">
+          <label>You send (USD)
+            <input id="amount" class="box big" type="number" step="0.01" placeholder="100" required>
+          </label>
+          <label>Send to <select id="recipient" class="box" required></select></label>
+          <p class="hint">$10 to $1,000. Our fee is 3%, minimum $2.00.</p>
+          <button id="send" class="primary">Send money</button>
+        </form>
+      </section>
+
+      <section id="history-page" hidden>
+        <div class="tabs">
+          <label><input type="radio" name="status" value="" checked><span>All</span></label>
+          <label><input type="radio" name="status" value="PENDING"><span>Pending</span></label>
+          <label><input type="radio" name="status" value="PAID"><span>Paid</span></label>
+          <label><input type="radio" name="status" value="FAILED"><span>Failed</span></label>
+          <label><input type="radio" name="status" value="CANCELLED"><span>Cancelled</span></label>
+        </div>
+        <ul id="history"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
