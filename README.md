@@ -42,6 +42,18 @@ GitHub Actions also runs them on every push.
 | GET /customers                        | Used by the web page                                |
 | GET /customers/{id}/recipients        | Used by the web page                                |
 
+## Fee calculation fix
+
+The original function had these problems:
+
+| Problem                                | Effect                            | Fix                       |
+| -------------------------------------- | --------------------------------- | ------------------------- |
+| Multiplied by 0.3                      | Charged 30% instead of 3%         | Use 0.03                  |
+| `fee == 2` compares instead of assigns | The minimum fee was never applied | `fee = MINIMUM_FEE`       |
+| `round(fee)` rounds to whole dollars   | Cents were lost                   | Round to 2 decimal places |
+
+I also switched to `Decimal`, because floats can cause small errors with money. The five cases from the brief are tested in `tests/test_fees.py`.
+
 ## Where I focused and why
 
 I focused on the backend, because mistakes with money matter most there: validation, exact calculations, database rules and tests. I added a simple web page so the service is easy to use and demonstrate.
