@@ -46,9 +46,12 @@ async function loadHistory() {
 // builds one line of the history list
 function makeRow(t) {
   const left = make("div", `To ${names[t.recipientId]}`);
-  const date = new Date(t.createdAt).toLocaleDateString("en-GB", {
+  const date = new Date(t.createdAt).toLocaleString("en-GB", {
     day: "numeric",
     month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
   });
   const status = t.status[0] + t.status.slice(1).toLowerCase();
   left.append(make("small", `${date}, ${status}`, t.status));
