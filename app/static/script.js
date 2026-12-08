@@ -117,6 +117,13 @@ document.querySelectorAll("nav button").forEach((tab) => {
     document
       .querySelectorAll("section")
       .forEach((s) => (s.hidden = s.id !== tab.dataset.page));
+
+    const onHistory = tab.dataset.page === "history-page";
+    document.body.classList.toggle("history", onHistory); // wider card
+    find("title").innerHTML = onHistory
+      ? "Track your <span>transfers.</span>"
+      : "Send money <span>in seconds.</span>";
+
     showMessage("");
     loadHistory();
   };
