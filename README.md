@@ -52,6 +52,9 @@ I focused on the backend, because mistakes with money matter most there: validat
 - Fees are rounded half up to the nearest cent.
 - Amounts have at most 2 decimal places.
 - Monthly totals count PENDING and PAID only, using Harare time.
+- amount must be a JSON number, not text.
+- An unknown customer gives 400 when creating a transfer and 404 when listing.
+- The status filter must be in capitals, for example PENDING.
 
 ## Not finished
 
@@ -63,3 +66,4 @@ All the required coding tasks are in place. Outside the brief's scope, there is 
 - Prevent duplicate transfers with an idempotency key.
 - Use a separate test database, as tests currently add transfers to the local one.
 - Run the API with a production server such as Gunicorn.
+- Return a clear JSON error on every endpoint if the database is down (only /health does now).

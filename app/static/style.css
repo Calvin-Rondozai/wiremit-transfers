@@ -40,6 +40,7 @@ li small.PENDING { color: #c2410c; }
 li small.PAID { color: #15803d; }
 li small.FAILED { color: var(--red); }
 .right { text-align: right; }
+.hint { text-align: center; }
 .cancel { background: none; color: var(--red); padding: 4px 0; }
 @media (max-width: 800px) {
   header { grid-template-columns: 1fr; justify-items: center; gap: 12px; }
