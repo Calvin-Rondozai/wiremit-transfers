@@ -1,0 +1,65 @@
+# Wiremit Transfers
+
+A first version of a money transfer service: Flask API, PostgreSQL and a simple web page.
+
+Fee: 3% of the amount, minimum USD 2.00. Amounts: USD 10 to USD 1,000.
+
+## Start the service
+
+You need Git and Docker Desktop (running).
+
+    git clone https://github.com/Calvin-Rondozai/wiremit-transfers.git
+    cd wiremit-transfers
+    cp .env.example .env
+    docker compose up -d --build
+
+Open http://localhost:5000. The schema and sample data load automatically on the first start.
+
+## Run the tests
+
+    docker compose run --rm --build api python -m pytest -v
+
+GitHub Actions also runs them on every push.
+
+## Run the three queries
+
+    docker compose exec db psql -U wiremit -d wiremit -f /queries.sql
+
+## Stop or reset
+
+    docker compose down      # stop
+    docker compose down -v   # stop and erase the data
+
+## Endpoints
+
+| Endpoint                              | Purpose                                             |
+| ------------------------------------- | --------------------------------------------------- |
+| GET /health                           | Check the API and database                          |
+| POST /transfers                       | Create a transfer (customerId, recipientId, amount) |
+| GET /transfers/{id}                   | View one transfer                                   |
+| PATCH /transfers/{id}/cancel          | Cancel a PENDING transfer                           |
+| GET /customers/{id}/transfers?status= | A customer's transfers, newest first                |
+| GET /customers                        | Used by the web page                                |
+| GET /customers/{id}/recipients        | Used by the web page                                |
+
+## Where I focused and why
+
+I focused on the backend, because mistakes with money matter most there: validation, exact calculations, database rules and tests. I added a simple web page so the service is easy to use and demonstrate.
+
+## Assumptions
+
+- Money uses Decimal and NUMERIC so calculations are exact.
+- Fees are rounded half up to the nearest cent.
+- Amounts have at most 2 decimal places.
+- Monthly totals count PENDING and PAID only, using Harare time.
+
+## Not finished
+
+All the required coding tasks are in place. Outside the brief's scope, there is no login, no way to add recipients, and no payment provider to mark transfers PAID or FAILED.
+
+## What I would do next
+
+- Add login, so customers only see their own transfers.
+- Prevent duplicate transfers with an idempotency key.
+- Use a separate test database, as tests currently add transfers to the local one.
+- Run the API with a production server such as Gunicorn.
