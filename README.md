@@ -32,15 +32,17 @@ GitHub Actions also runs them on every push.
 
 ## Endpoints
 
-| Endpoint                              | Purpose                                             |
-| ------------------------------------- | --------------------------------------------------- |
-| GET /health                           | Check the API and database                          |
-| POST /transfers                       | Create a transfer (customerId, recipientId, amount) |
-| GET /transfers/{id}                   | View one transfer                                   |
-| PATCH /transfers/{id}/cancel          | Cancel a PENDING transfer                           |
-| GET /customers/{id}/transfers?status= | A customer's transfers, newest first                |
-| GET /customers                        | Used by the web page                                |
-| GET /customers/{id}/recipients        | Used by the web page                                |
+| Endpoint                              | Purpose                                                    |
+| ------------------------------------- | ---------------------------------------------------------- |
+| GET /health                           | Check the API and database                                 |
+| POST /transfers                       | Create a transfer (customerId, recipientId, amount)        |
+| GET /transfers/{id}                   | View one transfer                                          |
+| PATCH /transfers/{id}/cancel          | Cancel a PENDING transfer                                  |
+| GET /customers/{id}/transfers?status= | A customer's transfers, newest first                       |
+| GET /customers                        | Used by the web page                                       |
+| GET /customers/{id}/recipients        | Used by the web page                                       |
+| GET /fees?amount=                     | Preview the fee and total                                  |
+| GET /transfers?status=&search=        | All transfers (would need an admin login in a real system) |
 
 ## Fee calculation fix
 

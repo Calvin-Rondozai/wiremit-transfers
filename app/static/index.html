@@ -19,21 +19,26 @@
     <h1 id="title">Send money <span>in seconds.</span></h1>
 
     <div class="panel">
-      <label>Send from <select id="customer" class="box"></select></label>
       <p id="message" role="status"></p>
 
       <section id="send-page">
         <form id="form">
+          <label>Send from <select id="customer" class="box"></select></label>
           <label>Send to <select id="recipient" class="box" required></select></label>
           <label>Amount (USD)
             <input id="amount" class="box big" type="number" step="0.01" placeholder="0.00" required>
           </label>
           <p class="hint">$10 to $1,000. Our fee is 3%, minimum $2.00.</p>
+          <div id="preview" hidden>
+            <p>Our fee <b id="fee"></b></p>
+            <p>Total to pay <b id="total"></b></p>
+          </div>
           <button id="send" class="primary">Send money</button>
         </form>
       </section>
 
       <section id="history-page" hidden>
+        <input id="search" class="box" type="search" placeholder="Search by customer name" aria-label="Search by customer name">
         <div class="tabs">
           <label><input type="radio" name="status" value="" checked><span>All</span></label>
           <label><input type="radio" name="status" value="PENDING"><span>Pending</span></label>
@@ -42,6 +47,11 @@
           <label><input type="radio" name="status" value="CANCELLED"><span>Cancelled</span></label>
         </div>
         <ul id="history"></ul>
+        <div class="pager">
+          <span id="count"></span>
+          <button type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button type="button" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
       </section>
     </div>
   </main>

@@ -81,6 +81,43 @@ def health():
     return {"status": "ok"}
 
 
+# shows the fee before the customer sends
+@app.get("/fees")
+def preview_fee():
+    try:
+        amount = float(request.args.get("amount", ""))
+    except ValueError:
+        return error("amount must be a number", 400)
+    problem = check_input({"customerId": 0, "recipientId": 0, "amount": amount})
+    if problem:
+        return error(problem, 400)
+    amount = Decimal(str(amount))
+    fee = calculate_fee(amount)
+    return {"fee": str(fee), "total": f"{amount + fee:.2f}"}
+
+
+# every transfer, for the history page
+@app.get("/transfers")
+def all_transfers():
+    status = request.args.get("status", "")
+    search = request.args.get("search", "").strip()
+    if status and status not in STATUSES:
+        return error("status must be one of " + ", ".join(STATUSES), 400)
+    with get_connection() as conn:
+        rows = conn.execute(
+            """SELECT t.id, t.amount, t.fee, t.total, t.status,
+                      t.created_at AS "createdAt",
+                      c.name AS "customerName", r.name AS "recipientName"
+               FROM transfers t
+               JOIN customers c ON c.id = t.customer_id
+               JOIN recipients r ON r.id = t.recipient_id
+               WHERE %(status)s IN ('', t.status) AND c.name ILIKE %(search)s
+               ORDER BY t.created_at DESC, t.id DESC""",
+            {"status": status, "search": f"%{search}%"},
+        ).fetchall()
+    return [to_json(row) for row in rows]
+
+
 @app.post("/transfers")
 def create_transfer():
     data = request.get_json(silent=True)

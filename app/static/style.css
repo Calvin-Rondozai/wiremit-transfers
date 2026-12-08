@@ -32,17 +32,33 @@ button:disabled { opacity: .5; }
 .tabs span { display: block; padding: 7px 2px; border-radius: 30px; cursor: pointer; }
 .tabs input:checked + span { background: var(--teal); color: #fff; }
 .tabs input:focus-visible + span { outline: 2px solid var(--green); }
-ul { list-style: none; padding: 0; max-height: 360px; overflow-y: auto; }
-li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 12px 14px 4px; font-weight: 600; }
-li + li { border-top: 1px solid var(--line); }
-li small { display: block; color: var(--soft); font-weight: 400; }
-li small.PENDING { color: #c2410c; }
-li small.PAID { color: #15803d; }
-li small.FAILED { color: var(--red); }
-.right { text-align: right; }
 .hint { text-align: center; }
-.cancel { background: none; color: var(--red); padding: 4px 0; }
 @media (max-width: 800px) {
   header { grid-template-columns: 1fr; justify-items: center; gap: 12px; }
   h1 { font-size: 36px; flex-basis: 100%; }
 }
+#preview p, .pager { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#preview b { font-size: 22px; }
+#search { margin: 0 0 12px; }
+.tabs span { display: flex; justify-content: center; align-items: center; gap: 5px; }
+svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
+/* history list: one soft group, thin dividers, lots of space */
+#history { list-style: none; margin: 16px 0; padding: 0 16px; background: #f5f5f7; border-radius: 20px; }
+#history li { display: flex; align-items: center; gap: 14px; padding: 16px 0; }
+#history li + li { border-top: 1px solid #e3e3e8; }
+#history small { display: block; margin-top: 2px; color: #6e6e73; font-size: 13px; font-weight: 400; }
+.avatar { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 14px; font-weight: 600; }
+.who { flex: 1; font-weight: 600; }
+.right { text-align: right; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.state { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 104px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; background: #e3e3e8; color: #48484a; }
+.badge.PENDING { background: #ffedd5; color: #c2410c; }
+.badge.PAID { background: #dcfce7; color: #15803d; }
+.badge.FAILED { background: #fee2e2; color: var(--red); }
+.cancel { padding: 0 4px; background: none; color: var(--red); font-size: 13px; }
+.pager { display: flex; align-items: center; gap: 8px; }
+.pager span { flex: 1; color: var(--soft); font-size: 14px; }
+.pager button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: var(--teal); }
+.pager button:disabled { background: #f0f0f2; color: #a1a1a6; opacity: 1; cursor: default; }
+@media (max-width: 600px) { .avatar, .tabs svg { display: none; } #history li { gap: 8px; } .state { min-width: 0; } }
+.state { gap: 2px; }
