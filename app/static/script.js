@@ -45,7 +45,7 @@ async function loadHistory() {
 
 // builds one line of the history list
 function makeRow(t) {
-  const left = make("div", names[t.recipientId]);
+  const left = make("div", `To ${names[t.recipientId]}`);
   const date = new Date(t.createdAt).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
@@ -92,8 +92,9 @@ find("form").onsubmit = async (event) => {
   find("send").disabled = false;
 
   if (!response.ok) return showMessage(result.error, true);
+  const to = find("recipient").selectedOptions[0].text;
   showMessage(
-    `Transfer created. You pay $${result.total}, including a $${result.fee} fee.`,
+    `Transfer to ${to} created. You pay $${result.total}, including a $${result.fee} fee.`,
   );
   find("amount").value = "";
   loadHistory();
