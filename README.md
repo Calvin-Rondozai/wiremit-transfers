@@ -58,7 +58,7 @@ I also switched to `Decimal`, because floats can cause small errors with money. 
 
 ## Where I focused and why
 
-I focused on the backend, because mistakes with money matter most there: validation, exact calculations, database rules and tests. I added a simple web page so the service is easy to use and demonstrate.
+I chose backend development because I enjoy working on the logic and problem-solving that make applications work reliably. I am particularly interested in how APIs, databases and business rules work together, especially in systems that handle money, where accuracy and data integrity are essential. I saw this practical as an opportunity to apply my skills in these areas while building a service that is reliable, well-tested and easy to maintain. I added a simple web page so the service is easy to use and demonstrate.
 
 ## Assumptions
 
